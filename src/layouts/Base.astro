@@ -1,0 +1,48 @@
+---
+import { kinds, url } from '../lib/kinds';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'AI が生成しがちな「どこかで見た」表現を収集・分類するデータベース。' } = Astro.props;
+const fullTitle = title ? `${title} — AI Slop Database` : 'AI Slop Database';
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <title>{fullTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={url()}>
+        <span class="brand-mark">AI SLOP</span>
+        <span class="brand-sub">DATABASE</span>
+      </a>
+      <nav>
+        {
+          kinds.map((k) => (
+            <a href={url(`${k.id}/`)} aria-current={current.includes(`/${k.id}/`) ? 'page' : undefined}>
+              {k.label}
+            </a>
+          ))
+        }
+        <span class="nav-soon">ほか、順次追加</span>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>AI Slop Database — 生成物に頻出する定型表現の観察記録。</p>
+      <p>掲載デモはすべて説明のための再現であり、特定のサイト・製品を写したものではありません。</p>
+    </footer>
+  </body>
+</html>

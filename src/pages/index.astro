@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { kinds, url } from '../lib/kinds';
+
+const counts = await Promise.all(kinds.map(async (k) => (await getCollection(k.id)).length));
+---
+
+<Base>
+  <section class="intro">
+    <p class="eyebrow">Catalogue of machine-made clichés</p>
+    <h1>AI が作ると、<br />だいたいこうなる。</h1>
+    <p class="lede">
+      AI スロップ（AI slop）とは、生成 AI が大量に吐き出す、意図の薄い定型表現のこと。
+      このデータベースは、それらを種別ごとに採集し、見分け方と「なぜそう見えるのか」、そして代わりの選択肢を記録します。
+      悪口ではなく、観察記録です。
+    </p>
+  </section>
+
+  <section>
+    <h2 class="section-title">収録種別</h2>
+    <ol class="kinds">
+      {
+        kinds.map((k, i) => (
+          <li>
+            <a href={url(`${k.id}/`)}>
+              <span class="mono num">{k.prefix}</span>
+              <span class="name">{k.label}</span>
+              <span class="count mono">{counts[i]} 件</span>
+            </a>
+            <p>{k.description}</p>
+          </li>
+        ))
+      }
+      <li class="soon">
+        <span class="mono num">--</span>
+        <span class="name">文章・画像・コード ほか</span>
+        <p>準備中。</p>
+      </li>
+    </ol>
+  </section>
+</Base>
+
+<style>
+  .intro { padding: 2rem 0 3rem; border-bottom: 1px solid var(--rule); }
+  .intro h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0.5rem 0 1.25rem; }
+  .section-title { font-size: 1rem; font-family: var(--mono); letter-spacing: 0.1em; margin: 2rem 0 0.5rem; }
+  .kinds { list-style: none; padding: 0; margin: 0; }
+  .kinds li { border-bottom: 1px solid var(--hair); padding: 1rem 0; }
+  .kinds a { display: flex; gap: 1rem; align-items: baseline; text-decoration: none; }
+  .kinds .num { width: 3rem; color: var(--stamp); font-weight: 700; }
+  .kinds .name { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; }
+  .kinds .count { margin-left: auto; color: var(--ink-2); font-size: 0.85rem; }
+  .kinds p { margin: 0.25rem 0 0 4rem; color: var(--ink-2); max-width: var(--measure); }
+  .soon { color: var(--ink-2); }
+  .soon .num { display: inline-block; color: var(--ink-2); }
+  .soon .name { font-size: 1.2rem; margin-left: 1rem; }
+</style>

@@ -1,0 +1,39 @@
+---
+/**
+ * demo.html を隔離した iframe に表示する。
+ * sandbox="" でスクリプトも親ページへのアクセスも禁止（デモは CSS のみで書く）。
+ * width を指定すると、その幅でレンダリングしたものを縮小表示するサムネイルになる。
+ */
+interface Props {
+  html: string;
+  title: string;
+  height?: number;
+  /** サムネイル表示: 仮想ビューポート幅(px)と縮小率 */
+  thumb?: { width: number; scale: number };
+}
+const { html, title, height = 440, thumb } = Astro.props;
+---
+
+{
+  thumb ? (
+    <div class="thumb" style={`height:${Math.round(height * thumb.scale)}px`}>
+      <iframe
+        srcdoc={html}
+        title={title}
+        sandbox=""
+        loading="lazy"
+        tabindex="-1"
+        aria-hidden="true"
+        style={`width:${thumb.width}px;height:${height}px;transform:scale(${thumb.scale})`}
+      />
+    </div>
+  ) : (
+    <iframe class="full" srcdoc={html} title={title} sandbox="" loading="lazy" style={`height:${height}px`} />
+  )
+}
+
+<style>
+  .thumb { overflow: hidden; position: relative; border-bottom: 1px solid var(--rule); background: #fff; }
+  .thumb iframe { border: 0; transform-origin: 0 0; pointer-events: none; display: block; }
+  .full { display: block; width: 100%; border: 1px solid var(--rule); background: #fff; resize: horizontal; }
+</style>
