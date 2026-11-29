@@ -1,7 +1,9 @@
 ---
 code: WD-015
 title: 明朝体 × ベージュの「上質」テーマ
-aliases: [生成りテーマ, Warm Serif, 丁寧な暮らし系]
+name: Warm Serif Theme
+components: [Theme（配色・書体）, Hero Section]
+aliases: [生成りテーマ, 丁寧な暮らし系]
 summary: 生成り・ベージュの背景に細い明朝体の見出しを大きく置き、テラコッタやくすみ茶をアクセントにして「上質」「落ち着き」を演出する。
 area: color
 signs:

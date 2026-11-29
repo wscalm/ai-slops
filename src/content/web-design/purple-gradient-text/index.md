@@ -1,6 +1,8 @@
 ---
 code: WD-001
 title: 紫グラデーションの見出し
+name: Gradient Text
+components: [Hero Section, Heading, CTA Button]
 aliases: [Indigo-to-Purple, グラデテキスト]
 summary: 見出しの一部（たいてい最後の数語）だけが青紫〜ピンクのグラデーションで塗られている。
 area: color

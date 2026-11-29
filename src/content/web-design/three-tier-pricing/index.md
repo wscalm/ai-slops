@@ -1,7 +1,9 @@
 ---
 code: WD-007
 title: 真ん中だけ浮いている 3 段料金表
-aliases: [Pricing Table, Most Popular]
+name: Highlighted Pricing Tier
+components: [Pricing Table, Pricing Card, Badge]
+aliases: [Most Popular, 3 段料金表]
 summary: Starter / Pro / Enterprise の 3 プランが並び、中央だけが拡大・色付け・「Most Popular」バッジで強調されている。
 area: component
 signs:

@@ -35,6 +35,8 @@ src/content/web-design/purple-gradient-text/
 ---
 code: WD-015            # 接頭辞 + 3 桁連番
 title: 見出し
+name: Gradient Text     # デザイン・表現の英語の通称（プロンプトで名指しするときの名前）
+components: [Hero Section, CTA Button]  # 現れる UI コンポーネントの一般名
 aliases: [別名]
 summary: 一行要約
 area: component         # color / typography / layout / component / decoration / copy / motion

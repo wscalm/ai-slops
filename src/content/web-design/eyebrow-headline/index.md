@@ -1,7 +1,9 @@
 ---
 code: WD-017
 title: アイブロウ見出し
-aliases: [Eyebrow, Overline, Kicker]
+name: Eyebrow
+components: [Section Header, Heading]
+aliases: [Overline, Kicker, Tagline Label]
 summary: すべてのセクション見出しの上に、小さく字間の広い大文字のラベル（FEATURES / HOW IT WORKS / ABOUT US）を置く。
 area: typography
 signs:

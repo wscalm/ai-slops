@@ -1,7 +1,9 @@
 ---
 code: WD-012
 title: 角丸・影・ホバー拡大の全部盛り
-aliases: [rounded-2xl shadow-lg hover:scale-105]
+name: Hover Lift Card
+components: [Card]
+aliases: ["rounded-2xl shadow-lg hover:scale-105"]
 summary: あらゆる要素が大きな角丸と柔らかい影を持ち、マウスを乗せると少し拡大して影が濃くなる。
 area: decoration
 signs:

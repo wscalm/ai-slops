@@ -1,6 +1,8 @@
 ---
 code: WD-019
 title: 角丸カードの上だけ太い線
+name: Top Accent Border
+components: [Card, Stat Card, Pricing Card]
 aliases: [border-t-4 rounded-xl, 角丸ボーダートップ]
 summary: 角丸のカードの上辺にだけ色付きの太い線を付ける。線の両端が角丸に沿って下に垂れ、細く尖る。
 area: decoration

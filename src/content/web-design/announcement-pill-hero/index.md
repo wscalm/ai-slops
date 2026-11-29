@@ -1,7 +1,9 @@
 ---
 code: WD-003
 title: 「✨ New」ピル付きの中央寄せヒーロー
-aliases: [Announcement Badge, Pill Hero]
+name: Centered Hero with Announcement Badge
+components: [Hero Section, Badge (Pill), Button Group]
+aliases: [Pill Hero]
 summary: 小さな角丸バッジ → 巨大な中央寄せ見出し → 灰色の説明文 → 塗りと枠線の 2 ボタン、の順に積まれたファーストビュー。
 area: layout
 signs:

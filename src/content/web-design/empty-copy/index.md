@@ -1,6 +1,8 @@
 ---
 code: WD-011
 title: 何も言っていないコピー
+name: Buzzword Copy
+components: [Hero Headline, Subheadline, Tagline]
 aliases: [Elevate / Seamless / Unleash, 空虚なキャッチコピー]
 summary: 「Elevate your workflow」「Unleash the power of」「Seamlessly」など、どの製品にも貼り替えられる言葉だけで構成された見出しと説明文。
 area: copy

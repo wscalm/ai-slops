@@ -1,7 +1,9 @@
 ---
 code: WD-016
 title: 01 / 02 / 03 のナンバリング
-aliases: [ゼロ埋め番号, Numbered Features]
+name: Zero-padded Numbering
+components: [Feature List, Service Section, Section Header]
+aliases: [Numbered Features, ゼロ埋め番号]
 summary: 順序に意味のない項目にも「01」「02」「03」とゼロ埋めの大きな番号を振って、編集された誌面のような雰囲気を出す。
 area: decoration
 signs:

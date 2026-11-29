@@ -10,6 +10,10 @@ const baseSchema = z.object({
   /** カタログ番号（例: WD-001）。種別ごとの接頭辞 + 連番 */
   code: z.string().regex(/^[A-Z]{2,4}-\d{3}$/),
   title: z.string(),
+  /** デザイン・表現の英語の通称（例: Gradient Text, Bento Grid）。プロンプトやスキルで名指しするときの名前 */
+  name: z.string(),
+  /** そのパターンが現れる UI コンポーネントの一般名（例: Hero Section, Pricing Card） */
+  components: z.array(z.string()).min(1),
   /** 別名・よく言われる呼び方 */
   aliases: z.array(z.string()).default([]),
   /** 一行要約 */

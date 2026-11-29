@@ -1,7 +1,9 @@
 ---
 code: WD-005
 title: すりガラスカードの乱用
-aliases: [Glassmorphism, Frosted Glass]
+name: Glassmorphism
+components: [Card, Background]
+aliases: [Frosted Glass, すりガラス]
 summary: 半透明の白に backdrop-filter のぼかしをかけたカードを、色付き背景の上にとりあえず置く。
 area: decoration
 signs:

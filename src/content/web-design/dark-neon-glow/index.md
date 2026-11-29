@@ -1,7 +1,9 @@
 ---
 code: WD-013
 title: 黒背景に発光する枠線
-aliases: [Neon Glow, Cyber Dark]
+name: Neon Glow
+components: [Hero Section, Card, Button]
+aliases: [Cyber Dark, Glow Effect]
 summary: ほぼ黒の背景に、紫やシアンに光る枠線・影・文字を重ね、「AI っぽさ」「未来っぽさ」を演出する。
 area: color
 signs:

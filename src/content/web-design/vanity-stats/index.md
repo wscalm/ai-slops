@@ -1,7 +1,9 @@
 ---
 code: WD-009
 title: 意味のない数字の帯
-aliases: [Stats Bar, Metrics Row]
+name: Stats Bar
+components: [Stats Section, Metric]
+aliases: [Metrics Row, Numbers Section]
 summary: 「10K+ Users」「99.9% Uptime」「24/7 Support」「150+ Countries」のような大きな数字が 4 つ横に並ぶ。
 area: component
 signs:

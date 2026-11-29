@@ -50,6 +50,7 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
                   {area && <span> · {kind.areaLabels?.[area] ?? area}</span>}
                 </p>
                 <h2>{e.data.title}</h2>
+                <p class="name mono">{e.data.name}</p>
                 <p class="summary">{e.data.summary}</p>
               </div>
             </a>
@@ -91,5 +92,6 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
   .code { margin: 0; font-size: 0.75rem; color: var(--stamp); font-weight: 700; }
   .code span { color: var(--ink-2); font-weight: 400; }
   .meta h2 { font-size: 1.2rem; margin: 0.2rem 0 0.4rem; }
+  .name { margin: -0.2rem 0 0.4rem; font-size: 0.78rem; color: var(--ink); }
   .summary { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.7; }
 </style>

@@ -1,7 +1,9 @@
 ---
 code: WD-006
 title: 実在しない「Trusted by」ロゴ列
-aliases: [Logo Cloud, Social Proof Bar]
+name: Logo Cloud
+components: [Social Proof Section, Logo Wall]
+aliases: [Trusted by, Social Proof Bar]
 summary: 「Trusted by teams at」の下に、灰色にした架空企業のロゴ（または社名テキスト）が 5〜6 個並ぶ。
 area: component
 signs:

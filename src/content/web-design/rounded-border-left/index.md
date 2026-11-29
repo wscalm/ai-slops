@@ -1,6 +1,8 @@
 ---
 code: WD-018
 title: 角丸カードの左だけ太い線
+name: Left Accent Border
+components: [Callout, Alert, Card]
 aliases: [border-l-4 rounded-lg, 角丸ボーダーレフト]
 summary: 角丸のカードやコールアウトに色付きの太い border-left を付ける。線の上下端が角丸に沿って曲がり、細く尖った三日月のような形になる。
 area: decoration

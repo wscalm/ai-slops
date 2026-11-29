@@ -1,7 +1,9 @@
 ---
 code: WD-004
 title: ぼかしたグラデーション球体の背景
-aliases: [Gradient Orbs, Aurora Background, Blob]
+name: Gradient Orbs
+components: [Hero Section, Background]
+aliases: [Aurora Background, Blob, Mesh Gradient]
 summary: 紫・青・ピンクの円を大きくぼかして背景に浮かべ、「なんとなく先進的」な雰囲気を出す。
 area: decoration
 signs:

@@ -1,7 +1,9 @@
 ---
 code: WD-002
 title: 絵文字アイコンの 3 カラム機能カード
-aliases: [Feature Grid, 🚀⚡🔒]
+name: Emoji Icon Cards
+components: [Feature Grid, Feature Card]
+aliases: [🚀⚡🔒]
 summary: 🚀 ⚡ 🔒 などの絵文字をアイコン代わりにした、同じ形のカードが 3 枚（または 6 枚）並ぶ。
 area: component
 signs:

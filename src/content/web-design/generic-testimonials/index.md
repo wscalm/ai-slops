@@ -1,7 +1,9 @@
 ---
 code: WD-008
 title: 架空の星 5 つ推薦文
-aliases: [Testimonials, Wall of Love]
+name: Testimonial Cards
+components: [Testimonials Section, Testimonial Card, Avatar, Star Rating]
+aliases: [Wall of Love, 推薦文]
 summary: 「Sarah Johnson, CEO at TechCorp」のような汎用的な名前と肩書きの、★★★★★ 付きの絶賛コメントが並ぶ。
 area: component
 signs:

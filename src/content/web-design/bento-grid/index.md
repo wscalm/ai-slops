@@ -1,7 +1,9 @@
 ---
 code: WD-010
 title: とりあえずのベントーグリッド
-aliases: [Bento Grid, Bento Box]
+name: Bento Grid
+components: [Feature Section, Grid, Tile]
+aliases: [Bento Box]
 summary: 大小の角丸タイルを弁当箱のように敷き詰め、機能紹介をすべてタイルに押し込む。
 area: layout
 signs:
