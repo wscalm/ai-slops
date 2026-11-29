@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DemoFrame from '../../components/DemoFrame.astro';
+import { kinds, url, type KindMeta } from '../../lib/kinds';
+import { getDemo } from '../../lib/demos';
+
+export function getStaticPaths() {
+  return kinds.map((kind) => ({ params: { kind: kind.id }, props: { kind } }));
+}
+
+const { kind } = Astro.props as { kind: KindMeta };
+const entries = (await getCollection(kind.id)).sort((a, b) => a.data.code.localeCompare(b.data.code));
+const areaOf = (e: (typeof entries)[number]) => ('area' in e.data ? (e.data.area as string) : '');
+const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
+---
+
+<Base title={kind.label} description={kind.description}>
+  <header class="head">
+    <p class="eyebrow">{kind.prefix} / {entries.length} specimens</p>
+    <h1>{kind.label}のスロップ</h1>
+    <p class="lede">{kind.description}</p>
+  </header>
+
+  {
+    areas.length > 0 && (
+      <div class="filters" role="group" aria-label="分類で絞り込み">
+        <button type="button" data-area="" aria-pressed="true">すべて</button>
+        {areas.map((a) => (
+          <button type="button" data-area={a} aria-pressed="false">
+            {kind.areaLabels?.[a] ?? a}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <ul class="grid" id="grid">
+    {
+      entries.map((e) => {
+        const demo = getDemo(kind.id, e.id);
+        const area = areaOf(e);
+        return (
+          <li data-area={area}>
+            <a href={url(`${kind.id}/${e.id}/`)}>
+              {demo && <DemoFrame html={demo} title={e.data.title} thumb={{ width: 1200, scale: 0.3 }} height={720} />}
+              <div class="meta">
+                <p class="code mono">
+                  {e.data.code}
+                  {area && <span> · {kind.areaLabels?.[area] ?? area}</span>}
+                </p>
+                <h2>{e.data.title}</h2>
+                <p class="name mono">{e.data.name}</p>
+                <p class="summary">{e.data.summary}</p>
+              </div>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</Base>
+
+<script>
+  const grid = document.getElementById('grid')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const area = btn.dataset.area;
+      grid.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        li.hidden = !!area && li.dataset.area !== area;
+      });
+    }),
+  );
+</script>
+
+<style>
+  .head { margin-bottom: 1.5rem; }
+  .head h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0.4rem 0 0.75rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; padding: 0.75rem 0; border-block: 1px solid var(--rule); margin-bottom: 1.5rem; }
+  .filters button {
+    font: inherit; font-size: 0.85rem; background: transparent; color: var(--ink);
+    border: 1px solid var(--hair); padding: 0.15rem 0.7rem; cursor: pointer;
+  }
+  .filters button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 2rem 1.5rem; }
+  .grid li[hidden] { display: none; }
+  .grid a { display: block; text-decoration: none; border: 1px solid var(--rule); background: var(--paper); height: 100%; }
+  .grid a:hover h2 { text-decoration: underline; }
+  .meta { padding: 0.75rem 1rem 1rem; }
+  .code { margin: 0; font-size: 0.75rem; color: var(--stamp); font-weight: 700; }
+  .code span { color: var(--ink-2); font-weight: 400; }
+  .meta h2 { font-size: 1.2rem; margin: 0.2rem 0 0.4rem; }
+  .name { margin: -0.2rem 0 0.4rem; font-size: 0.78rem; color: var(--ink); }
+  .summary { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.7; }
+</style>

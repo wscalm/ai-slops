@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#f8fafc;color:#0f172a}
+.wrap{max-width:1040px;margin:0 auto;padding:56px 24px}
+h2{text-align:center;font-size:38px;margin:0 0 40px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:center}
+.c{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:28px}
+.pop{border:2px solid #6366f1;transform:scale(1.05);box-shadow:0 20px 40px rgba(99,102,241,.18);position:relative}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#6366f1;color:#fff;font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px}
+h3{margin:0;font-size:18px}.price{font-size:42px;font-weight:800;margin:10px 0 18px}.price small{font-size:15px;color:#64748b;font-weight:500}
+ul{list-style:none;padding:0;margin:0 0 22px;font-size:14px;color:#475569}li{margin:8px 0}li:before{content:"✓ ";color:#6366f1;font-weight:700}
+.b{display:block;text-align:center;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-weight:600}
+.pop .b{background:#6366f1;color:#fff;border-color:#6366f1}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.pop{transform:none}}
+</style></head><body><div class="wrap"><h2>Simple, transparent pricing</h2><div class="grid">
+<div class="c"><h3>Starter</h3><div class="price">$9<small>/month</small></div><ul><li>Up to 3 projects</li><li>Basic analytics</li><li>Email support</li></ul><span class="b">Get Started</span></div>
+<div class="c pop"><span class="badge">Most Popular</span><h3>Pro</h3><div class="price">$29<small>/month</small></div><ul><li>Unlimited projects</li><li>Advanced analytics</li><li>Priority support</li><li>Custom integrations</li></ul><span class="b">Start Free Trial</span></div>
+<div class="c"><h3>Enterprise</h3><div class="price">Custom</div><ul><li>Everything in Pro</li><li>Dedicated manager</li><li>SSO &amp; SAML</li></ul><span class="b">Contact Sales</span></div>
+</div></div></body></html>

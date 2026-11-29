@@ -1,0 +1,114 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import DemoFrame from '../../../components/DemoFrame.astro';
+import { kinds, url, type KindMeta } from '../../../lib/kinds';
+import { getDemo } from '../../../lib/demos';
+
+export async function getStaticPaths() {
+  const paths: { params: { kind: string; slug: string }; props: Record<string, unknown> }[] = [];
+  for (const kind of kinds) {
+    const entries = (await getCollection(kind.id)).sort((a, b) => a.data.code.localeCompare(b.data.code));
+    entries.forEach((entry, i) => {
+      paths.push({
+        params: { kind: kind.id, slug: entry.id },
+        props: { kind, entry, prev: entries[i - 1], next: entries[i + 1] },
+      });
+    });
+  }
+  return paths;
+}
+
+type Entry = Awaited<ReturnType<typeof getCollection>>[number];
+const { kind, entry, prev, next } = Astro.props as { kind: KindMeta; entry: Entry; prev?: Entry; next?: Entry };
+const data = entry.data as Entry['data'] & { area?: string; demoHeight?: number };
+const { Content } = await render(entry);
+const demo = getDemo(kind.id, entry.id);
+---
+
+<Base title={data.title} description={data.summary}>
+  <nav class="crumbs mono"><a href={url(`${kind.id}/`)}>{kind.label}</a> / {data.code}</nav>
+
+  <header class="head">
+    <p class="code mono">
+      {data.code}{data.area && <span> · {kind.areaLabels?.[data.area] ?? data.area}</span>}
+    </p>
+    <h1>{data.title}</h1>
+    <dl class="names">
+      <dt>名称</dt>
+      <dd class="mono">{data.name}</dd>
+      <dt>コンポーネント</dt>
+      <dd class="mono">{data.components.join(' / ')}</dd>
+      {data.aliases.length > 0 && (
+        <>
+          <dt>別名</dt>
+          <dd>{data.aliases.join(' / ')}</dd>
+        </>
+      )}
+    </dl>
+    <p class="lede">{data.summary}</p>
+  </header>
+
+  {
+    demo && (
+      <section class="demo">
+        <div class="demo-bar">
+          <p class="eyebrow">Specimen — 再現デモ</p>
+          <p class="hint">右下の角をドラッグして幅を変えられます</p>
+        </div>
+        <DemoFrame html={demo} title={`${data.title} の再現デモ`} height={data.demoHeight ?? 440} />
+        <details>
+          <summary>デモのソースを見る</summary>
+          <pre><code>{demo}</code></pre>
+        </details>
+      </section>
+    )
+  }
+
+  <div class="body">
+    <aside class="signs">
+      <h2>見分け方</h2>
+      <ul>{data.signs.map((s) => <li>{s}</li>)}</ul>
+      {data.tags.length > 0 && <p class="tags">{data.tags.map((t) => <span class="tag">{t}</span>)}</p>}
+    </aside>
+    <article class="prose">
+      <Content />
+    </article>
+  </div>
+
+  <nav class="pager">
+    {prev ? <a href={url(`${kind.id}/${prev.id}/`)}>← {prev.data.code} {prev.data.title}</a> : <span />}
+    {next ? <a href={url(`${kind.id}/${next.id}/`)}>{next.data.code} {next.data.title} →</a> : <span />}
+  </nav>
+</Base>
+
+<style>
+  .crumbs { font-size: 0.8rem; color: var(--ink-2); }
+  .crumbs a { color: var(--ink-2); }
+  .head { margin: 1rem 0 2rem; }
+  .code { margin: 0; font-size: 0.85rem; color: var(--stamp); font-weight: 700; }
+  .code span { color: var(--ink-2); font-weight: 400; }
+  .head h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); margin: 0.3rem 0 0.4rem; }
+  .names { display: grid; grid-template-columns: max-content 1fr; gap: 0.15rem 1rem; margin: 0.6rem 0 0; font-size: 0.85rem; }
+  .names dt { color: var(--ink-2); }
+  .names dd { margin: 0; }
+  .demo { margin-bottom: 2.5rem; }
+  .demo-bar { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.4rem; }
+  .hint { margin: 0; font-size: 0.75rem; color: var(--ink-2); }
+  @media (max-width: 760px) { .hint { display: none; } }
+  details { margin-top: 0.5rem; font-size: 0.85rem; }
+  summary { cursor: pointer; color: var(--ink-2); }
+  pre { background: var(--ink); color: var(--paper); padding: 1rem; overflow: auto; max-height: 28rem; font-size: 0.78rem; line-height: 1.6; }
+  pre code { background: none; padding: 0; }
+  .body { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  @media (max-width: 760px) { .body { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .signs { border-top: 3px solid var(--rule); padding-top: 0.5rem; }
+  .signs h2, .prose :global(h2) { font-size: 1.1rem; margin: 0 0 0.5rem; }
+  .signs ul { padding-left: 1.1rem; margin: 0 0 1rem; font-size: 0.9rem; }
+  .signs li { margin-bottom: 0.35rem; }
+  .signs li::marker { content: '□ '; color: var(--stamp); }
+  .prose { max-width: var(--measure); border-top: 1px solid var(--rule); padding-top: 0.5rem; }
+  .prose :global(h2) { margin-top: 2rem; }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.85rem; }
+</style>
