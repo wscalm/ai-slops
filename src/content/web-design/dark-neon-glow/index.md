@@ -3,7 +3,6 @@ code: WD-013
 title: 黒背景に発光する枠線
 aliases: [Neon Glow, Cyber Dark]
 summary: ほぼ黒の背景に、紫やシアンに光る枠線・影・文字を重ね、「AI っぽさ」「未来っぽさ」を演出する。
-slopLevel: 3
 area: color
 signs:
   - 背景が #0a0a0a 〜 #0f172a のほぼ黒

@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import DemoFrame from '../../components/DemoFrame.astro';
-import SlopMeter from '../../components/SlopMeter.astro';
 import { kinds, url, type KindMeta } from '../../lib/kinds';
 import { getDemo } from '../../lib/demos';
 
@@ -32,13 +31,6 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
             {kind.areaLabels?.[a] ?? a}
           </button>
         ))}
-        <label class="sort">
-          並び順
-          <select id="sort">
-            <option value="code">番号順</option>
-            <option value="level">スロップ度順</option>
-          </select>
-        </label>
       </div>
     )
   }
@@ -49,7 +41,7 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
         const demo = getDemo(kind.id, e.id);
         const area = areaOf(e);
         return (
-          <li data-area={area} data-code={e.data.code} data-level={e.data.slopLevel}>
+          <li data-area={area}>
             <a href={url(`${kind.id}/${e.id}/`)}>
               {demo && <DemoFrame html={demo} title={e.data.title} thumb={{ width: 1200, scale: 0.3 }} height={720} />}
               <div class="meta">
@@ -59,7 +51,6 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
                 </p>
                 <h2>{e.data.title}</h2>
                 <p class="summary">{e.data.summary}</p>
-                <SlopMeter level={e.data.slopLevel} compact />
               </div>
             </a>
           </li>
@@ -81,16 +72,6 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
       });
     }),
   );
-  document.getElementById('sort')?.addEventListener('change', (ev) => {
-    const key = (ev.target as HTMLSelectElement).value;
-    const items = [...grid.querySelectorAll<HTMLElement>('li')];
-    items.sort((a, b) =>
-      key === 'level'
-        ? Number(b.dataset.level) - Number(a.dataset.level) || a.dataset.code!.localeCompare(b.dataset.code!)
-        : a.dataset.code!.localeCompare(b.dataset.code!),
-    );
-    grid.append(...items);
-  });
 </script>
 
 <style>
@@ -102,8 +83,6 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
     border: 1px solid var(--hair); padding: 0.15rem 0.7rem; cursor: pointer;
   }
   .filters button[aria-pressed='true'] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-  .sort { margin-left: auto; font-size: 0.85rem; color: var(--ink-2); display: flex; gap: 0.5rem; align-items: center; }
-  .sort select { font: inherit; background: transparent; border: 1px solid var(--hair); padding: 0.1rem 0.3rem; }
   .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 2rem 1.5rem; }
   .grid li[hidden] { display: none; }
   .grid a { display: block; text-decoration: none; border: 1px solid var(--rule); background: var(--paper); height: 100%; }
@@ -112,5 +91,5 @@ const areas = [...new Set(entries.map(areaOf).filter(Boolean))];
   .code { margin: 0; font-size: 0.75rem; color: var(--stamp); font-weight: 700; }
   .code span { color: var(--ink-2); font-weight: 400; }
   .meta h2 { font-size: 1.2rem; margin: 0.2rem 0 0.4rem; }
-  .summary { margin: 0 0 0.6rem; font-size: 0.88rem; color: var(--ink-2); line-height: 1.7; }
+  .summary { margin: 0; font-size: 0.88rem; color: var(--ink-2); line-height: 1.7; }
 </style>

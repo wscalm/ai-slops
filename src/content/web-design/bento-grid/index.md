@@ -3,7 +3,6 @@ code: WD-010
 title: とりあえずのベントーグリッド
 aliases: [Bento Grid, Bento Box]
 summary: 大小の角丸タイルを弁当箱のように敷き詰め、機能紹介をすべてタイルに押し込む。
-slopLevel: 3
 area: layout
 signs:
   - 2×2 の大タイル 1 つ + 小タイル数個の非対称グリッド

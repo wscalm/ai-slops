@@ -3,7 +3,6 @@ code: WD-009
 title: 意味のない数字の帯
 aliases: [Stats Bar, Metrics Row]
 summary: 「10K+ Users」「99.9% Uptime」「24/7 Support」「150+ Countries」のような大きな数字が 4 つ横に並ぶ。
-slopLevel: 4
 area: component
 signs:
   - 数字がちょうど 4 つ（または 3 つ）

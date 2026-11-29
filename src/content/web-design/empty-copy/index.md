@@ -3,7 +3,6 @@ code: WD-011
 title: 何も言っていないコピー
 aliases: [Elevate / Seamless / Unleash, 空虚なキャッチコピー]
 summary: 「Elevate your workflow」「Unleash the power of」「Seamlessly」など、どの製品にも貼り替えられる言葉だけで構成された見出しと説明文。
-slopLevel: 5
 area: copy
 signs:
   - Elevate / Unleash / Empower / Supercharge / Revolutionize で始まる見出し

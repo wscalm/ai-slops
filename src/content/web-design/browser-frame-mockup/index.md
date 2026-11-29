@@ -3,7 +3,6 @@ code: WD-014
 title: 信号機ボタン付きブラウザ枠のダッシュボード
 aliases: [Browser Mockup, Fake Dashboard]
 summary: 赤・黄・緑の丸が並んだブラウザ風の枠の中に、どの製品でもない架空のダッシュボード（棒グラフ・数値カード）が描かれている。
-slopLevel: 3
 area: component
 signs:
   - 左上に赤・黄・緑の 3 つの丸

@@ -3,7 +3,6 @@ code: WD-001
 title: 紫グラデーションの見出し
 aliases: [Indigo-to-Purple, グラデテキスト]
 summary: 見出しの一部（たいてい最後の数語）だけが青紫〜ピンクのグラデーションで塗られている。
-slopLevel: 5
 area: color
 signs:
   - 見出しの後半だけ background-clip:text のグラデーション

@@ -14,8 +14,6 @@ const baseSchema = z.object({
   aliases: z.array(z.string()).default([]),
   /** 一行要約 */
   summary: z.string(),
-  /** スロップ度。1 = たまに見る / 5 = 見たら AI 生成をまず疑う */
-  slopLevel: z.number().int().min(1).max(5),
   /** 見分け方（チェックリスト） */
   signs: z.array(z.string()).min(1),
   tags: z.array(z.string()).default([]),

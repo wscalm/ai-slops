@@ -3,7 +3,6 @@ code: WD-002
 title: 絵文字アイコンの 3 カラム機能カード
 aliases: [Feature Grid, 🚀⚡🔒]
 summary: 🚀 ⚡ 🔒 などの絵文字をアイコン代わりにした、同じ形のカードが 3 枚（または 6 枚）並ぶ。
-slopLevel: 5
 area: component
 signs:
   - 各カードの頭に絵文字が 1 つ

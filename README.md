@@ -37,7 +37,6 @@ code: WD-015            # 接頭辞 + 3 桁連番
 title: 見出し
 aliases: [別名]
 summary: 一行要約
-slopLevel: 4            # 1 = たまに見る 〜 5 = 見たら AI 生成をまず疑う
 area: component         # color / typography / layout / component / decoration / copy / motion
 signs:                  # 見分け方（チェックリスト）
   - …

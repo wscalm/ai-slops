@@ -3,7 +3,6 @@ code: WD-004
 title: ぼかしたグラデーション球体の背景
 aliases: [Gradient Orbs, Aurora Background, Blob]
 summary: 紫・青・ピンクの円を大きくぼかして背景に浮かべ、「なんとなく先進的」な雰囲気を出す。
-slopLevel: 4
 area: decoration
 signs:
   - 背景に filter:blur(80px 以上) の円が 2〜3 個

@@ -3,7 +3,6 @@ code: WD-005
 title: すりガラスカードの乱用
 aliases: [Glassmorphism, Frosted Glass]
 summary: 半透明の白に backdrop-filter のぼかしをかけたカードを、色付き背景の上にとりあえず置く。
-slopLevel: 3
 area: decoration
 signs:
   - background:rgba(255,255,255,.1) + backdrop-filter:blur()

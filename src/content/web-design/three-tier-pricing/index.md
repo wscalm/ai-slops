@@ -3,7 +3,6 @@ code: WD-007
 title: 真ん中だけ浮いている 3 段料金表
 aliases: [Pricing Table, Most Popular]
 summary: Starter / Pro / Enterprise の 3 プランが並び、中央だけが拡大・色付け・「Most Popular」バッジで強調されている。
-slopLevel: 4
 area: component
 signs:
   - プラン名が Starter / Pro / Enterprise（または Basic / Pro / Business）

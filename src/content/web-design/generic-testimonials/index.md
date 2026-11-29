@@ -3,7 +3,6 @@ code: WD-008
 title: 架空の星 5 つ推薦文
 aliases: [Testimonials, Wall of Love]
 summary: 「Sarah Johnson, CEO at TechCorp」のような汎用的な名前と肩書きの、★★★★★ 付きの絶賛コメントが並ぶ。
-slopLevel: 4
 area: component
 signs:
   - 名前が Sarah Johnson / Michael Chen / Emily Rodriguez など
